@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIDO ELBADAWY</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(1000px 600px at 50% -10%,#1e293b 0%,#0f172a 55%,#020617 100%);color:#fff;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;position:relative}
+body::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.18),transparent 70%);top:-120px;right:-120px}
+body::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.14),transparent 70%);bottom:-120px;left:-120px}
+.badge{position:relative;z-index:1;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:8px 14px;border-radius:999px;font-size:12px;letter-spacing:2px;font-weight:600;color:#cbd5e1}
+.badge i{width:7px;height:7px;background:#22c55e;border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:58px;line-height:.9;text-align:center;margin:22px 0 8px;letter-spacing:1px}
+h1 span{display:block;background:linear-gradient(90deg,#facc15,#f59e0b,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:58px}
+.sub{position:relative;z-index:1;color:#94a3b8;font-size:15px;line-height:1.6;text-align:center;max-width:320px}
+.dots{position:relative;z-index:1;display:flex;gap:8px;margin:22px 0}
+.dots i{width:28px;height:28px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.card{position:relative;z-index:1;width:100%;max-width:360px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);border-radius:28px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:#e2e8f0}
+.row:last-child{border:0}
+.row b{color:#fff}
+.row span{color:#94a3b8}
+.play{width:100%;margin-top:18px;border:0;border-radius:18px;padding:17px;font-size:19px;font-weight:800;cursor:pointer;color:#111;background:linear-gradient(90deg,#facc15,#fde68a);box-shadow:0 12px 30px rgba(250,204,21,.35);letter-spacing:.5px}
+.play:active{transform:scale(.98)}
+.hint{text-align:center;color:#64748b;font-size:12px;margin-top:14px}
+.footer{position:relative;z-index:1;margin-top:22px;color:#475569;font-size:11px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="badge"><i></i> OFFLINE • 2 - 4 PLAYERS</div>
+<h1>LIDO<span>ELBADAWY</span></h1>
+<p class="sub">The most elegant Ludo experience.<br>Play with friends, offline & fast.</p>
+<div class="dots"><i style="background:#f44336"></i><i style="background:#4caf50"></i><i style="background:#ffeb3b"></i><i style="background:#00bcd4"></i></div>
+<div class="card">
+<div class="row"><span>Mode</span><b>Classic Ludo</b></div>
+<div class="row"><span>Players</span><b>2 - 4 Players</b></div>
+<div class="row"><span>Sound</span><b>AI Voice • On</b></div>
+<button class="play" onclick="playStart()">▶ &nbsp; PLAY NOW</button>
+<div class="hint">Tap to start • Good luck, champion</div>
+</div>
+<div class="footer">LIDO ELBADAWY © 2026</div>
+<script>
+let ac=null;
+function beep(f,s=0,d=.08,v=.22,t='sine'){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,ac.currentTime+s);g.gain.setValueAtTime(.0001,ac.currentTime+s);g.gain.exponentialRampToValueAtTime(v,ac.currentTime+s+.01);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+s+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+s);o.stop(ac.currentTime+s+d+.03);}catch(e){}}
+// صوت بدء سريع
+function playStartSound(){beep(659,0,.07,.25);setTimeout(()=>beep(880,.06,.08,.25),60);}
+// أهلا بيك بالذكاء الاصطناعي - سريع
+function speakWelcome(){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  let u=new SpeechSynthesisUtterance('أهلا بيك في ليدو البدوي، يلا بينا نلعب');
+  u.lang='ar-EG'; u.rate=1.35; u.pitch=1.05; u.volume=1;
+  let voices=window.speechSynthesis.getVoices();
+  let ar=voices.find(v=>v.lang && v.lang.startsWith('ar'));
+  if(ar) u.voice=ar;
+  window.speechSynthesis.speak(u);
+}
+function playStart(){
+  playStartSound();
+  speakWelcome();
+  setTimeout(()=>{ location.href='game.html'; }, 700);
+}
+window.addEventListener('load',()=>{ setTimeout(()=>{ speakWelcome(); }, 400); });
+if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
+</script>
+<script src="https://quge5.com/88/tag.min.js" data-zone="315842" async data-cfasync="false"></script>
+
+</body>
+</html>
